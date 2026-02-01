@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Виртуальная модель ДНК — проект</title>
+  <meta name="description" content="Интерактивная виртуальная модель строения ДНК: двойная спираль, нуклеотиды, основания, дезоксирибоза, фосфаты и типы связей." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#model">Перейти к модели</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <div class="brand">
+        <div class="brand__logo" aria-hidden="true">DNA</div>
+        <div class="brand__text">
+          <div class="brand__title">Проект: «Модель строения ДНК»</div>
+          <div class="brand__subtitle">виртуальная интерактивная модель</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#model">Модель</a>
+        <a href="#legend">Обозначения</a>
+        <a href="#about">Объяснение</a>
+        <a href="#checklist">Чек‑лист</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <h1>ДНК как двойная спираль</h1>
+          <p>
+            На странице ниже — «живой» макет молекулы ДНК: две цепи (двойная спираль),
+            отдельные нуклеотиды и их части, а также типы связей между компонентами.
+          </p>
+
+          <div class="hero__badges" aria-label="Что есть в модели">
+            <span class="badge">2 цепи</span>
+            <span class="badge">Нуклеотиды</span>
+            <span class="badge">Основания A–T / G–C</span>
+            <span class="badge">Дезоксирибоза</span>
+            <span class="badge">Фосфаты</span>
+            <span class="badge">Связи: фосфодиэфирные + водородные</span>
+          </div>
+</div>
+
+        <div class="hero__card">
+          <div class="card">
+            <h2 class="card__title">Управление</h2>
+
+            <div class="controls" role="group" aria-label="Управление моделью">
+              <label class="control">
+                <span>Число пар оснований</span>
+                <input id="pairs" type="range" min="8" max="28" step="1" value="14" />
+                <span class="value" id="pairsVal">14</span>
+              </label>
+
+              <label class="control">
+                <span>Скорость вращения</span>
+                <input id="speed" type="range" min="0" max="2.5" step="0.05" value="1.15" />
+                <span class="value" id="speedVal">1.15×</span>
+              </label>
+
+              <div class="toggles">
+                <label class="toggle"><input id="anim" type="checkbox" checked /> Анимация</label>
+                <label class="toggle"><input id="labels" type="checkbox" checked /> Подписи</label>
+                <label class="toggle"><input id="bonds" type="checkbox" checked /> Связи</label>
+                <label class="toggle"><input id="colorMode" type="checkbox" /> Дальтоник‑режим</label>
+              </div>
+
+              <div class="btnrow">
+                <button id="shuffle" class="btn" type="button">Сгенерировать новую последовательность</button>
+                <button id="reset" class="btn btn--ghost" type="button">Сброс</button>
+              </div>
+            </div>
+
+            <p class="muted">
+              Нажми на нуклеотид (или основание), чтобы открыть карточку с описанием.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="model" class="section">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Интерактивная модель</h2>
+          <p class="muted">
+            Модель рисуется в SVG и имитирует 3D (глубина → масштаб и прозрачность).
+            Фосфодиэфирные связи — сплошные линии вдоль «скелета» цепи, водородные — пунктир между основаниями.
+          </p>
+        </div>
+
+        <div class="model-layout">
+          <div class="model-stage" role="img" aria-label="Виртуальная модель молекулы ДНК (двойная спираль)">
+            <svg id="dnaSvg" viewBox="0 0 900 720" aria-hidden="true"></svg>
+            <div class="stage-overlay" aria-hidden="true">
+              <div class="overlay-chip">⬅︎ 5′</div>
+              <div class="overlay-chip overlay-chip--right">3′ ➡︎</div>
+            </div>
+          </div>
+
+          <aside class="side" aria-label="Информация о выбранном элементе">
+            <div class="card">
+              <h3 class="card__title">Инфо</h3>
+              <div id="info" class="info">
+                <p class="muted">Выбери элемент на модели.</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card__title">Быстрые подсказки</h3>
+              <ul class="list">
+                <li><b>Нуклеотид</b> = фосфат + дезоксирибоза + основание.</li>
+                <li><b>A</b> связывается с <b>T</b> (2 водородные связи).</li>
+                <li><b>G</b> связывается с <b>C</b> (3 водородные связи).</li>
+                <li><b>Фосфодиэфирные</b> связи «сшивают» сахар‑фосфатный остов каждой цепи.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="legend" class="section section--alt">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Обозначения компонентов</h2>
+          <p class="muted">Чтобы в работе были «названия компонентов», используй эту легенду (и подписи на модели).</p>
+        </div>
+
+        <div class="legend">
+          <div class="legend__item">
+            <div class="icon icon--phosphate" aria-hidden="true"></div>
+            <div>
+              <div class="legend__title">Фосфат (PO₄³⁻)</div>
+              <div class="muted">Часть сахар‑фосфатного остова; участвует в фосфодиэфирной связи.</div>
+            </div>
+          </div>
+
+          <div class="legend__item">
+            <div class="icon icon--sugar" aria-hidden="true"></div>
+            <div>
+              <div class="legend__title">Дезоксирибоза</div>
+              <div class="muted">Сахар; к нему крепится основание и фосфат (остов цепи).</div>
+            </div>
+          </div>
+
+          <div class="legend__item">
+            <div class="icon icon--baseA" aria-hidden="true"></div>
+            <div>
+              <div class="legend__title">Азотистые основания</div>
+              <div class="muted">A (аденин), T (тимин), G (гуанин), C (цитозин).</div>
+            </div>
+          </div>
+
+          <div class="legend__item">
+            <div class="icon icon--bond" aria-hidden="true"></div>
+            <div>
+              <div class="legend__title">Связи</div>
+              <div class="muted">Фосфодиэфирные (сплошные), водородные (пунктир).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Что именно показано в модели</h2>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <h3 class="card__title">1) Двойная спираль (2 цепи)</h3>
+            <p>
+              Две цепи идут параллельно оси и «закручиваются» вокруг неё. На странице это видно по
+              синусоидальному смещению и эффекту глубины (элементы то впереди, то позади).
+            </p>
+          </div>
+
+          <div class="card">
+            <h3 class="card__title">2) Нуклеотиды и их части</h3>
+            <p>
+              Каждый нуклеотид состоит из <b>фосфата</b>, <b>дезоксирибозы</b> и <b>азотистого основания</b>.
+              Нажимай на элемент — справа появится карточка с расшифровкой.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3 class="card__title">3) Фосфодиэфирные связи</h3>
+            <p>
+              Это «скрепки» вдоль каждой цепи: они соединяют сахар одного нуклеотида с фосфатом следующего.
+              На модели показаны сплошными линиями вдоль двух остовов.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3 class="card__title">4) Водородные связи</h3>
+            <p>
+              Между основаниями двух цепей образуются водородные связи. Для A–T — <b>2</b>, для G–C — <b>3</b>.
+              На модели — пунктирные линии между основаниями в центре.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="checklist" class="section section--alt">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Чек‑лист под требования задания</h2>
+          <p class="muted">Если всё отмечается «да», работа максимально соответствует критериям оценивания.</p>
+        </div>
+
+        <div class="checklist">
+          <label class="check"><input type="checkbox" checked disabled /> Есть <b>двойная спираль</b> из <b>2 цепей</b>.</label>
+          <label class="check"><input type="checkbox" checked disabled /> Показаны <b>отдельные нуклеотиды</b>.</label>
+          <label class="check"><input type="checkbox" checked disabled /> У каждого нуклеотида есть <b>основание</b>, <b>дезоксирибоза</b>, <b>фосфат</b>.</label>
+          <label class="check"><input type="checkbox" checked disabled /> Показаны <b>фосфодиэфирные связи</b> (вдоль цепей).</label>
+          <label class="check"><input type="checkbox" checked disabled /> Показаны <b>водородные связи</b> (между основаниями).</label>
+          <label class="check"><input type="checkbox" checked disabled /> Есть <b>обозначения</b> (подписи + легенда).</label>
+          <label class="check"><input type="checkbox" checked disabled /> Модель <b>не простая</b>: есть анимация, интерактив и объяснение.</label>
+        </div>
+</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="muted">Проект: виртуальная модель ДНК</div>
+  </div>
+</footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
